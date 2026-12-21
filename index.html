@@ -49,12 +49,13 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
         .splash-screen.hide {
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
         }
 
         .splash-logo {
@@ -65,7 +66,8 @@
             border: 3px solid #ec4899;
             box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
             margin-bottom: 18px;
-            animation: pulseZoom 1s ease-out;
+            background-color: #111827;
+            animation: pulseZoom 0.6s ease-out;
         }
 
         .splash-title {
@@ -76,7 +78,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 6px;
-            animation: fadeUp 0.7s ease-out;
+            animation: fadeUp 0.5s ease-out;
         }
 
         .splash-welcome {
@@ -84,7 +86,7 @@
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 24px;
-            animation: fadeUp 0.9s ease-out;
+            animation: fadeUp 0.6s ease-out;
         }
 
         /* شريط التحميل بدون أرقام */
@@ -102,8 +104,13 @@
             width: 0%;
             background: var(--accent-gradient);
             border-radius: 10px;
-            animation: loadProgress 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: loadProgress 1.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
             box-shadow: 0 0 12px rgba(236, 72, 153, 0.6);
+        }
+
+        .splash-screen.hide .loader-bar {
+            width: 100%;
+            transition: width 0.2s ease;
         }
 
         @keyframes loadProgress {
@@ -112,7 +119,7 @@
         }
 
         @keyframes pulseZoom {
-            0% { transform: scale(0.75); opacity: 0; }
+            0% { transform: scale(0.8); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
@@ -320,7 +327,7 @@
 
     <!-- شاشة الترحيب -->
     <div class="splash-screen" id="splashScreen">
-        <img src="nisren.jpg" alt="شعار NISREEN FASHION" class="splash-logo">
+        <img src="nisren.jpg" alt="شعار NISREEN FASHION" class="splash-logo" decoding="async" fetchpriority="high" onerror="this.style.visibility='hidden'">
         <div class="splash-title">NISREEN FASHION</div>
         <div class="splash-welcome">أهلاً وسهلاً بكم في منصتنا الرسمية</div>
         <div class="loader-container">
@@ -331,7 +338,7 @@
     <!-- المحتوى الرئيسي -->
     <div class="container">
         <div class="brand-logo-wrapper">
-            <img src="nisren.jpg" alt="شعار NISREEN FASHION" class="brand-logo-img">
+            <img src="nisren.jpg" alt="شعار NISREEN FASHION" class="brand-logo-img" decoding="async" onerror="this.style.visibility='hidden'">
         </div>
         <h1 class="brand-title">NISREEN FASHION</h1>
         <p class="brand-subtitle">اختر الفرع للتواصل معنا ومعرفة العنوان</p>
@@ -348,7 +355,6 @@
 
         <!-- ==================== فرع الميدان ==================== -->
         <div class="branch-content active" id="midan">
-            <!-- واتساب مباشر -->
             <a href="https://wa.me/963968729294?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20NISREEN%20FASHION%20(%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D9%85%D9%8A%D8%AF%D8%A7%D9%86)%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%84%D8%AF%D9%8A%D9%83%D9%85." target="_blank" class="link-btn wa-direct">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
@@ -360,7 +366,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- الهاتف الأرضي -->
             <a href="tel:0118838814" class="link-btn phone">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
@@ -372,7 +377,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- قناة الواتساب -->
             <a href="https://whatsapp.com/channel/0029Vb7JONWAYlUAru6p0m0f" target="_blank" class="link-btn wa-channel">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-bullhorn"></i></div>
@@ -381,7 +385,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- إنستغرام -->
             <a href="https://www.instagram.com/nisreen.store.sy?utm_source=qr&hvrq=NndpdTU5eTNnbTAx" target="_blank" class="link-btn insta">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-instagram"></i></div>
@@ -390,7 +393,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- فيسبوك -->
             <a href="https://www.facebook.com/share/1A8o3Yg4xT/" target="_blank" class="link-btn fb">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
@@ -399,7 +401,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- الموقع على الخريطة -->
             <a href="https://maps.app.goo.gl/55vn6HWoBFVc9MZS9" target="_blank" class="link-btn maps">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
@@ -411,7 +412,6 @@
 
         <!-- ==================== فرع داريا ==================== -->
         <div class="branch-content" id="darayya">
-            <!-- واتساب مباشر -->
             <a href="https://wa.me/963995114563?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20NISREEN%20FASHION%20(%D9%81%D8%B1%D8%B9%20%D8%AF%D8%A7%D8%B1%D9%8A%D8%A7)%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%84%D8%AF%D9%8A%D9%83%D9%85." target="_blank" class="link-btn wa-direct">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
@@ -423,7 +423,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- الهاتف الأرضي -->
             <a href="tel:0116295448" class="link-btn phone">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
@@ -435,7 +434,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- قناة الواتساب -->
             <a href="https://whatsapp.com/channel/0029Vb6TP86CBtxFXWtnqi2o" target="_blank" class="link-btn wa-channel">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-bullhorn"></i></div>
@@ -444,7 +442,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- إنستغرام -->
             <a href="https://www.instagram.com/nisreen_fashion_syria?avpt=MXg0MHo0djRraGZm" target="_blank" class="link-btn insta">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-instagram"></i></div>
@@ -453,7 +450,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- فيسبوك -->
             <a href="https://www.facebook.com/share/1CdrDA28gz/" target="_blank" class="link-btn fb">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
@@ -462,7 +458,6 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- الموقع على الخريطة -->
             <a href="https://maps.app.goo.gl/p5a2jhz3NeC27Bhx5" target="_blank" class="link-btn maps">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
@@ -478,27 +473,40 @@
     </div>
 
     <script>
-        // إخفاء شاشة الترحيب بعد 2.5 ثانية (أقل من 3 ثواني)
-        window.addEventListener('load', () => {
-            setTimeout(() => {
+        // إخفاء شاشة الترحيب بحد أقصى ثانيتين بغض النظر عن تحميل الصورة
+        (() => {
+            const splashStart = performance.now();
+            const maxSplashDuration = 2000;
+            let hidden = false;
+
+            const hideSplash = () => {
+                if (hidden) return;
+                hidden = true;
                 const splash = document.getElementById('splashScreen');
                 if (splash) {
                     splash.classList.add('hide');
+                    setTimeout(() => splash.remove(), 400);
                 }
-            }, 2500);
-        });
+            };
+
+            const fallbackTimer = setTimeout(hideSplash, maxSplashDuration);
+
+            window.addEventListener('load', () => {
+                const elapsed = performance.now() - splashStart;
+                const remaining = Math.max(0, Math.min(maxSplashDuration - elapsed, 600));
+                clearTimeout(fallbackTimer);
+                setTimeout(hideSplash, remaining);
+            }, { once: true });
+        })();
 
         // دالة التبديل بين الفرعين
         function switchBranch(branchId, btnElement) {
-            // إخفاء كل القوائم
             document.querySelectorAll('.branch-content').forEach(content => {
                 content.classList.remove('active');
             });
-            // إزالة التحديد عن كل الأزرار
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
-            // إظهار الفرع المختار وتفعيل الزر
             document.getElementById(branchId).classList.add('active');
             btnElement.classList.add('active');
         }
